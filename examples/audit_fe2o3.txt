@@ -1,0 +1,33 @@
+MATERIALS PROJECT AUDIT: Fe2O3
+Data source: live Materials Project API (fetched for this audit, held in memory only, discarded after the run)
+Entries with this formula: 25   Text-mined synthesis recipes: 10
+
+Stable entry: mp-aaaabdgk  (spacegroup R-3c, theoretical: False)
+  band gap: 0.00 eV   density: 5.14 g/cm3   bulk modulus (VRH): n/a GPa
+
+Findings: 1 high, 3 medium, 4 info
+
+[HIGH] (gap_artifact)
+  The stable entry mp-aaaabdgk reports a band gap of 0.00 eV, but Fe2O3 is an experimentally known semiconductor or insulator with a gap near 2.2 eV. This is almost certainly a DFT artifact (correlated oxides are a known failure mode). Do not use the computed gap; use an experimental value.
+
+[MEDIUM] (polymorph_gap_spread)
+  Band gap varies from 0.00 to 1.69 eV across polymorphs. Quoting 'the band gap' of this formula without naming the polymorph can be off by more than 1 eV.
+
+[MEDIUM] (polymorph_density_spread)
+  Density varies from 3.58 to 5.30 g/cm3 across polymorphs, a spread above 25 percent.
+
+[MEDIUM] (high_hull_entries)
+  21 of 25 entries sit more than 0.10 eV/atom above the hull (worst: mp-aaacsvvw at 0.55 eV/atom). These are computed structures that are very unlikely to be synthesizable. Citing their properties as if they belong to a real material is the classic predicted-versus-made trap.
+
+[INFO] (polymorph_count)
+  25 entries share this formula (1 flagged stable). A property quoted without a material_id is ambiguous for this composition.
+
+[INFO] (theoretical_entries)
+  18 of 25 entries are flagged 'theoretical', meaning they have no matched experimental structure in external databases.
+
+[INFO] (synthesis_found)
+  10 text-mined synthesis recipes exist for this target (types: solid-state). Example DOIs: 10.1016/j.apcata.2007.10.013; 10.1016/j.jmmm.2011.08.049; 10.1016/j.molstruc.2011.04.011. This material has been made.
+
+[INFO] (fields_missing)
+  The stable entry has no value for: bulk_modulus, shear_modulus. These properties are not computed for every material; absence means 'not calculated', not 'zero'.
+

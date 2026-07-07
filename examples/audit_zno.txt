@@ -1,0 +1,36 @@
+MATERIALS PROJECT AUDIT: ZnO
+Data source: live Materials Project API (fetched for this audit, held in memory only, discarded after the run)
+Entries with this formula: 12   Text-mined synthesis recipes: 10
+
+Stable entry: mp-aaaaadeb  (spacegroup P6_3mc, theoretical: False)
+  band gap: 0.73 eV   density: 5.70 g/cm3   bulk modulus (VRH): 128.2 GPa
+
+Findings: 1 high, 5 medium, 3 info
+
+[HIGH] (value_out_of_range)
+  mp-aaaaatmf: shear_modulus = -46.77 is outside the plausible physical range (0.5 to 550.0). Treat as suspect.
+
+[MEDIUM] (polymorph_gap_spread)
+  Band gap varies from 0.00 to 1.28 eV across polymorphs. Quoting 'the band gap' of this formula without naming the polymorph can be off by more than 1 eV.
+
+[MEDIUM] (polymorph_density_spread)
+  Density varies from 4.05 to 6.93 g/cm3 across polymorphs, a spread above 25 percent.
+
+[MEDIUM] (gap_underestimated)
+  The stable entry mp-aaaaadeb reports 0.73 eV against an experimental value near 3.4 eV for ZnO. Standard DFT (PBE) underestimates gaps by 30 to 50 percent, so this is expected behaviour, not an error, but quote the experimental value for real design work.
+
+[MEDIUM] (high_hull_entries)
+  9 of 12 entries sit more than 0.10 eV/atom above the hull (worst: mp-aaaaatmf at 0.72 eV/atom). These are computed structures that are very unlikely to be synthesizable. Citing their properties as if they belong to a real material is the classic predicted-versus-made trap.
+
+[MEDIUM] (modulus_bound_spread)
+  mp-aaafdnwp: the Voigt (91 GPa) and Reuss (5 GPa) bulk modulus bounds differ by more than 50 percent, signalling strong elastic anisotropy. The single VRH average hides that.
+
+[INFO] (polymorph_count)
+  12 entries share this formula (1 flagged stable). A property quoted without a material_id is ambiguous for this composition.
+
+[INFO] (theoretical_entries)
+  9 of 12 entries are flagged 'theoretical', meaning they have no matched experimental structure in external databases.
+
+[INFO] (synthesis_found)
+  10 text-mined synthesis recipes exist for this target (types: solid-state). Example DOIs: 10.1007/s10854-015-3651-6; 10.1007/s10854-015-3222-x; 10.1016/j.ssc.2012.08.026. This material has been made.
+

@@ -1,0 +1,31 @@
+Document title: The Database Skeptic
+GitHub slug: mp-auditor-agent
+HF Space: huggingface.co/spaces/Ibtisamkhan/mp-auditor-agent
+
+---
+
+The world's biggest materials database says hematite is a metal. It's a semiconductor. Every materials engineer learns this in second year.
+
+The value isn't a typo. It's a known artifact of the DFT method that computed it. The problem is the database gives you no warning. You look up Fe2O3, you get 0.00 eV, and nothing stops you from using it.
+
+This bothered me enough that I built an agent to deal with it.
+
+You give it a material, it pulls the live Materials Project records and checks them the way a careful scientist would. Is this band gap real or an artifact? Which of the 12 entries for this formula is the one that actually exists? Has anyone ever made this thing, or does it only exist in simulation? Then it writes an audit report with a trust verdict for each property.
+
+I've been testing it on live data this week and honestly, the findings surprised me:
+
+A ZnO polymorph with a shear modulus of minus 47 GPa. Negative. That is physically impossible, and it's in the database right now.
+
+GaAs, a semiconductor manufactured by the tonne, shows zero synthesis recipes in the text-mined dataset. If a tool took that at face value it would conclude GaAs has never been made. The agent checks the experimental provenance instead.
+
+And for MoS2 it told me 5 of the 12 database entries are structures nobody can synthesize, then basically scolded me: never quote a property without naming the exact polymorph.
+
+Nothing gets stored. Each question fetches the database fresh, audits it, writes the report, forgets everything.
+
+I keep coming back to the same thought with these AI materials pipelines: every number came from somewhere, and almost nobody checks whether that somewhere deserves trust.
+
+Link to try it (and the code) in the comments. You'll need free API keys for Anthropic and the Materials Project.
+
+Curious what others have run into. What's the worst database value you've caught?
+
+#MaterialsScience #AI #DataQuality #MaterialsInformatics #AgenticAI
